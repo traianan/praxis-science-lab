@@ -72,7 +72,7 @@ def enhance(path, html):
         tags.append('<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>')
     if path==ROOT/'index.html':
         data={'@context':'https://schema.org','@graph':[
-            {'@type':'Organization','@id':BASE+'#organization','name':'Praxis Science Lab','legalName':'PFA Praxis Science Lab','email':'contact@praxissciencelab.app','address':{'@type':'PostalAddress','streetAddress':'Str. Ion C. Brătianu, nr. 1','addressLocality':'Brăila','postalCode':'810067','addressCountry':'RO'},'url':BASE,'logo':BASE+'assets/logo.png','description':description},
+            {'@type':'Organization','@id':BASE+'#organization','name':'Praxis Science Lab','email':'contact@praxissciencelab.app','address':{'@type':'PostalAddress','streetAddress':'Str. Ion C. Brătianu, nr. 1','addressLocality':'Brăila','postalCode':'810067','addressCountry':'RO'},'url':BASE,'logo':BASE+'assets/logo.png','description':description},
             {'@type':'WebSite','@id':BASE+'#website','name':'Praxis Science Lab','url':BASE,'inLanguage':'en','publisher':{'@id':BASE+'#organization'}}]}
         tags.append('<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>')
     block='\n<!-- SEO:START -->\n'+'\n'.join(tags)+'\n<!-- SEO:END -->\n'
